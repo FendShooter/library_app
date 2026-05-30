@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>library Management system</title>
+  </head>
+  <body class="bg-gray-100 p-6">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <h1 class="text-4xl font-bold text-center">
+        📚 Library Management System
+      </h1>
+      <div class="flex flex-col xl-:flex-row gap-2.5">
+        <label for="userSwitcher" class="text-[12px]">Choose User view: </label>
+        <select
+          id="userSwitcher"
+          title="select Member"
+          class="border border-yellow-600 p-2 rounded"
+        >
+          <option selected value="">Select your view</option>
+          <option value="admin">Admin view</option>
+          <option value="member">Member view</option>
+        </select>
+      </div>
+      <div class="flex justify-end text-green-800" id="view"></div>
+      <section class="bg-white p-3 rounded-md shadow" id="addBookSection">
+        <h2 class="text-blue-400 font-medium">Add a new Book</h2>
+        <form id="bookForm" class="space-y-4">
+          <div class="form-group flex space-x-4 items-center mt-2">
+            <label for="title" class="block w-15 font-medium">Title:</label>
+            <input
+              type="text"
+              name="title"
+              id="title"
+              class="w-full border border-gray-300 py-2 px-3 rounded-sm"
+            />
+          </div>
+          <div class="form-group flex space-x-4 items-center mt-2">
+            <label for="author" class="block w-15 font-medium">Author:</label>
+            <input
+              type="text"
+              name="author"
+              id="author"
+              class="w-full border border-gray-300 py-2 px-3 rounded-sm"
+            />
+          </div>
+          <div class="form-group flex space-x-4 items-center mt-2">
+            <label for="genre" class="block w-15 font-medium">Genre:</label>
+            <input
+              type="text"
+              name="genre"
+              id="genre"
+              class="w-full border border-gray-300 py-2 px-3 rounded-sm"
+            />
+          </div>
+          <div class="flex justify-center mt-8">
+            <button
+              type="submit"
+              class="border border-blue-200 px-4 py-2 rounded-sm bg-blue-400 text-white cursor-pointer hover:bg-blue-600 transition"
+            >
+              Add Book
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="availableSection" class="bg-white p-3 rounded-md shadow">
+        <h2 class="text-blue-400 font-medium">Available Books</h2>
+        <ul id="bookList" class="space-x-2"></ul>
+      </section>
+
+      <section id="borrowedSection" class="bg-white p-3 rounded-md shadow">
+        <h2 class="text-blue-400 font-medium">Borrowed books</h2>
+        <ul id="borrowedList" class="space-x-2"></ul>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
