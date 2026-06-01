@@ -1,16 +1,19 @@
 import User from './User.js';
-
+const borrowedMap = new Map();
 class Member extends User {
   constructor(name, email) {
     super(name, email);
-    this.borrowedBooks = [];
+    const borrowedFromStorage =
+      JSON.parse(localStorage.getItem('borrowedBooks')) || [];
   }
 
   getRole() {
     return 'Member';
   }
 
-  borrowBook(book) {}
+  borrowBook(book) {
+    return (book.isAvailable = false);
+  }
   returnBook(bookId) {}
 }
 
